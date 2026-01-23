@@ -1,0 +1,18 @@
+// clang-format off
+
+#ifndef FM4_AIRLINES_DATA_H_
+#define FM4_AIRLINES_DATA_H_
+
+#include "data.h"
+
+const Airline airlines[] = {
+    {% set ns = namespace(count = 0) -%}
+    {% for airline in data %}{% if airline.iata and airline.name -%}
+        { {{ airline.iata | tojson }}, {{ airline.name | tojson }} },
+        {%- set ns.count = ns.count+1 %}
+    {% endif %}{% endfor %}
+};
+
+const int airline_count = {{ ns.count }};
+
+#endif

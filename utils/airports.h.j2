@@ -1,0 +1,18 @@
+// clang-format off
+
+#ifndef FM4_AIRPORTS_DATA_H_
+#define FM4_AIRPORTS_DATA_H_
+
+#include "data.h"
+
+const Airport airports[] = {
+    {% set ns = namespace(count = 0) -%}
+    {% for airport in data %}{% if airport.iata and airport.city -%}
+        { {{ airport.iata | tojson }}, {{ airport.city | tojson }} },
+        {%- set ns.count = ns.count+1 %}
+    {% endif %}{% endfor %}
+};
+
+const int airport_count = {{ ns.count }};
+
+#endif
